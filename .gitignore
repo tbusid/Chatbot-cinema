@@ -1,0 +1,19 @@
+# Secrets : ne jamais committer le vrai fichier .env
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Éditeurs / système
+.vscode/
+.idea/
+.DS_Store
+*.nav
+*.snm
+*.vrb

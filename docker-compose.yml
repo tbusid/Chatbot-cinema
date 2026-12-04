@@ -1,0 +1,74 @@
+# Lance toute l'application : docker compose up -d --build
+# Les valeurs ${...} viennent du fichier .env (copie de .env.example).
+
+services:
+  # Base de données PostgreSQL avec l'extension pgvector (pour le RAG)
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      TZ: Europe/Paris
+      PGTZ: Europe/Paris
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # Scripts exécutés au premier démarrage (création des tables + données)
+      - ./backend/data/sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  # Serveur de modèles Ollama (LLM + embeddings)
+  ollama:
+    image: ollama/ollama:0.33.2
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+
+  # Télécharge les modèles une seule fois (ils restent dans le volume ollama_data)
+  ollama-pull:
+    image: ollama/ollama:0.33.2
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: ollama:11434
+    # On attend qu'Ollama réponde (jusqu'à 60 s) avant de télécharger les modèles
+    entrypoint: ["/bin/sh", "-c",
+      "for i in $$(seq 30); do ollama list >/dev/null 2>&1 && break; sleep 2; done;
+       ollama pull ${LLM_MODEL} && ollama pull ${EMBEDDING_MODEL}"]
+    restart: "no"
+
+  # API FastAPI
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      OLLAMA_URL: http://ollama:11434
+      TZ: Europe/Paris
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+    ports:
+      - "8000:8000"
+
+  # Interface Streamlit
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "8501:8501"
+
+volumes:
+  db_data:
+  ollama_data:

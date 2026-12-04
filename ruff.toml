@@ -1,0 +1,9 @@
+# Règles de style (PEP8) vérifiées par `ruff check .` en local et dans la CI
+line-length = 100
+# Dossiers contenant notre code (pour classer correctement les imports)
+src = ["backend", "frontend"]
+
+[lint]
+# E/W : PEP8, F : erreurs (variables inutilisées...), I : ordre des imports,
+# N : conventions de nommage, B : bugs fréquents
+select = ["E", "W", "F", "I", "N", "B"]

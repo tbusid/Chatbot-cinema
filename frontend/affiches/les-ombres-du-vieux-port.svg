@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 240" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0b1a33"/><stop offset="1" stop-color="#1d3557"/></linearGradient></defs>
+<rect width="160" height="240" fill="url(#c)"/>
+<circle cx="122" cy="38" r="16" fill="#f1e9c6"/><circle cx="128" cy="34" r="14" fill="#0f2040"/>
+<rect x="0" y="128" width="160" height="112" fill="#0a1426"/>
+<path d="M20 128 L20 70 M20 74 L44 122 L20 122 M62 128 L62 82 M62 86 L80 122 L62 122"
+ stroke="#c9d6e8" stroke-width="1.5" fill="none"/>
+<path d="M10 124 h44 l-6 6 h-32z M54 124 h34 l-5 6 h-24z" fill="#22324d"/>
+<rect x="110" y="66" width="4" height="62" fill="#2c3e5c"/>
+<circle cx="112" cy="64" r="5" fill="#ffd166"/>
+<path d="M112 66 L88 128 L136 128 Z" fill="#ffd166" opacity=".18"/>
+<path d="M116 128 q2 -18 0 -26 q-3 -4 -6 0 q-2 8 0 26z" fill="#05080f"/>
+<circle cx="113" cy="98" r="3.5" fill="#05080f"/>
+<path d="M0 140 h160 M10 150 h50 M90 152 h60 M30 162 h40" stroke="#ffd166" stroke-opacity=".25" stroke-width="2"/>
+</svg>

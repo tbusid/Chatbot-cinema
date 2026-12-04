@@ -1,0 +1,14 @@
+# Lancement sur un ordinateur avec peu de RAM (ex. Mac 8 Go) :
+# on utilise l'Ollama installé sur l'ordinateur au lieu du conteneur Ollama.
+#
+#   ollama pull qwen2.5:3b && ollama pull nomic-embed-text   (une seule fois)
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build db backend frontend
+services:
+  backend:
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on: !override
+      db:
+        condition: service_healthy

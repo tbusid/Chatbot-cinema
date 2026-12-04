@@ -1,0 +1,56 @@
+# Pipeline CI/CD
+#
+# Sur chaque branche et Merge Request : vérification du style (PEP8) + tests.
+# Sur main uniquement (après un merge) : déploiement automatique sur la VM en SSH.
+#
+# Variables à définir dans Etulab (Settings > CI/CD > Variables), jamais dans Git :
+#   SSH_PRIVATE_KEY_B64 : clé privée SSH de déploiement encodée en base64 sur une
+#                         seule ligne (type « Variable », masquée et protégée)
+#   VPS_HOST        : adresse IP publique de la VM
+#   VPS_USER        : utilisateur Linux de la VM (ex. azureuser)
+
+stages:
+  - test
+  - deploy
+
+lint:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install --quiet ruff==0.8.4
+    - ruff check .
+
+tests:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install --quiet -r backend/requirements.txt pytest==8.3.4 httpx==0.28.1
+    - cd backend
+    - python -m pytest -q
+
+deploy:
+  stage: deploy
+  image: alpine:3.20
+  rules:
+    # Seulement sur main, et seulement si la VM est configurée (variable VPS_HOST définie)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $VPS_HOST
+  environment:
+    name: production
+    url: http://$VPS_HOST:8501
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    # La clé est stockée en base64 sur une seule ligne : un texte de plusieurs lignes
+    # collé dans GitLab peut être abîmé (erreur « error in libcrypto »), une ligne non
+    - echo "$SSH_PRIVATE_KEY_B64" | base64 -d > ~/.ssh/id_deploy
+    - chmod 600 ~/.ssh/id_deploy
+    - ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+  script:
+    # Connexion à la VM, récupération de la nouvelle version, reconstruction et
+    # redémarrage des conteneurs, puis suppression des anciennes images
+    - >
+      ssh -i ~/.ssh/id_deploy "$VPS_USER@$VPS_HOST"
+      "cd ~/chatbot-cinema
+      && git pull --ff-only origin main
+      && docker compose up -d --build
+      && docker image prune -f"

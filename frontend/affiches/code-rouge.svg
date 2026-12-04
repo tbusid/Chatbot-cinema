@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 240" preserveAspectRatio="xMidYMid slice">
+<rect width="160" height="240" fill="#0a0a0a"/>
+<g fill="#e50914" opacity=".25" font-family="monospace" font-size="9">
+<text x="6" y="20">01001101 0110</text><text x="40" y="34">1100 01001</text><text x="10" y="48">0110 11010 01</text>
+<text x="70" y="62">10011 0101</text><text x="4" y="150">1101 00101</text><text x="80" y="164">0101 1100</text></g>
+<g stroke="#e50914" stroke-width="1" opacity=".35"><path d="M0 80 h160 M0 100 h160 M0 120 h160 M40 60 v100 M120 60 v100"/></g>
+<rect x="56" y="96" width="48" height="40" rx="6" fill="#e50914"/>
+<path d="M66 96 v-12 q14 -18 28 0 v12" stroke="#e50914" stroke-width="6" fill="none"/>
+<rect x="76" y="108" width="8" height="16" rx="2" fill="#0a0a0a"/>
+<rect x="18" y="70" width="40" height="3" fill="#ff4d5a"/><rect x="100" y="140" width="46" height="3" fill="#ff4d5a"/>
+</svg>

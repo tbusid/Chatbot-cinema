@@ -1,0 +1,13 @@
+# Thème sombre de l'interface (style plateforme de streaming)
+[theme]
+base = "dark"
+primaryColor = "#E50914"
+backgroundColor = "#141414"
+secondaryBackgroundColor = "#1F1F1F"
+textColor = "#F5F5F1"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
